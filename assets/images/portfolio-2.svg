@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Voorbeeldbeeld 3D-project: draadmodel van een gebouw">
+  <defs>
+    <linearGradient id="tdBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1016"/>
+      <stop offset="1" stop-color="#091010"/>
+    </linearGradient>
+    <radialGradient id="tdGlow" cx="50%" cy="45%" r="50%">
+      <stop offset="0" stop-color="#10B981" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="tdGrid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M60 0H0v60" fill="none" stroke="#10B981" stroke-opacity=".08"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#tdBg)"/>
+  <rect width="1200" height="750" fill="url(#tdGrid)"/>
+  <ellipse cx="600" cy="380" rx="420" ry="290" fill="url(#tdGlow)"/>
+
+  <g stroke="#10B981" stroke-width="1.6" fill="none" stroke-linejoin="round">
+    <g stroke-opacity=".75">
+      <path d="M600 170 L760 250 L600 330 L440 250z"/>
+      <path d="M440 250 v150 L600 480 L760 400 V250"/>
+      <path d="M600 330 v150"/>
+      <path d="M440 400 L600 480 L760 400"/>
+    </g>
+    <g stroke-opacity=".28">
+      <path d="M520 210 L680 290 M560 190 L720 270"/>
+      <path d="M600 330 L600 480 M520 290 v150 M680 290 v150"/>
+      <path d="M440 325 L600 405 L760 325"/>
+    </g>
+  </g>
+
+  <g fill="#00E676" fill-opacity=".9">
+    <circle cx="600" cy="170" r="5"/><circle cx="760" cy="250" r="5"/><circle cx="440" cy="250" r="5"/>
+    <circle cx="600" cy="330" r="4"/>
+  </g>
+
+  <ellipse cx="600" cy="560" rx="240" ry="46" fill="#10B981" fill-opacity=".07" stroke="#10B981" stroke-opacity=".25"/>
+
+  <g opacity=".75">
+    <rect x="120" y="120" width="180" height="70" rx="12" fill="#111820" stroke="#10B981" stroke-opacity=".25"/>
+    <rect x="142" y="144" width="90" height="8" rx="4" fill="#10B981" fill-opacity=".55"/>
+    <rect x="142" y="162" width="120" height="7" rx="3.5" fill="#9CA3AF" fill-opacity=".2"/>
+    <rect x="900" y="580" width="180" height="70" rx="12" fill="#111820" stroke="#10B981" stroke-opacity=".2"/>
+    <rect x="922" y="604" width="70" height="8" rx="4" fill="#10B981" fill-opacity=".45"/>
+    <rect x="922" y="622" width="120" height="7" rx="3.5" fill="#9CA3AF" fill-opacity=".18"/>
+  </g>
+</svg>
