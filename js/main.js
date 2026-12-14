@@ -14,10 +14,12 @@
    Formspree:  https://formspree.io/f/JOUWCODE
    Web3Forms:  https://api.web3forms.com/submit
                (zet dan ook je access key in het veld hieronder)  */
-const FORM_ENDPOINT = '';
+const FORM_ENDPOINT = 'https://api.web3forms.com/submit';
 
-/* Alleen nodig voor Web3Forms. Laat leeg voor Formspree. */
-const WEB3FORMS_ACCESS_KEY = '';
+/* Alleen nodig voor Web3Forms. Laat leeg voor Formspree.
+   Maak een gratis key op web3forms.com en plak hem hier tussen de
+   aanhalingstekens. Zonder key komt er geen bericht aan. */
+const WEB3FORMS_ACCESS_KEY = '3ae598aa-d2a5-4866-8908-e35f3d39a96f';
 
 /* E-mailadres voor de fallback (mailto). */
 const CONTACT_EMAIL = 'digitalsynergybe@gmail.com';
@@ -176,6 +178,14 @@ if (form) {
       return;
     }
 
+    /* hCaptcha moet aangevinkt zijn voor we versturen. */
+    const captchaBox = form.querySelector('.h-captcha');
+    const captchaField = form.querySelector('[name="h-captcha-response"]');
+    if (captchaBox && (!captchaField || !captchaField.value)) {
+      showStatus('Vink eerst het vakje "Ik ben geen robot" aan.', 'is-error');
+      return;
+    }
+
     const data = Object.fromEntries(new FormData(form).entries());
 
     /* Geen endpoint ingesteld: open het e-mailprogramma. */
@@ -207,9 +217,19 @@ if (form) {
         headers: { Accept: 'application/json' },
       });
 
-      if (!response.ok) throw new Error('Verzenden mislukt (' + response.status + ')');
+      const result = await response.json().catch(() => ({}));
+
+      if (!response.ok || result.success === false) {
+        throw new Error(result.message || 'Verzenden mislukt');
+      }
 
       form.reset();
+
+      /* Het hCaptcha-vakje klaarzetten voor een volgend bericht. */
+      if (window.hcaptcha && typeof window.hcaptcha.reset === 'function') {
+        window.hcaptcha.reset();
+      }
+
       showStatus('Bedankt! Je bericht is verstuurd. Je krijgt meestal binnen twee werkdagen een antwoord.', 'is-success');
     } catch (error) {
       showStatus(
