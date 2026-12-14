@@ -405,11 +405,15 @@
 
             <!--
               VERZENDEN INSTELLEN
-              Zonder endpoint opent de knop je eigen e-mailprogramma met het bericht klaar.
-              Wil je berichten rechtstreeks ontvangen? Zet in js/main.js bij FORM_ENDPOINT
-              je Formspree- of Web3Forms-adres. Meer uitleg staat bovenaan dat bestand.
+              De berichten gaan via Web3Forms naar je mailbox.
+              Zet je access key in js/main.js bij WEB3FORMS_ACCESS_KEY.
+              Meer uitleg staat bovenaan dat bestand.
             -->
             <form class="contact-form" id="contact-form" novalidate>
+              <!-- Web3Forms: vaste velden. De access key staat in js/main.js. -->
+              <input type="hidden" name="subject" value="Nieuw bericht via digitalsynergy.be">
+              <input type="hidden" name="from_name" value="Contactformulier digitalsynergy.be">
+
               <div class="field">
                 <label for="naam">Naam</label>
                 <input type="text" id="naam" name="naam" autocomplete="name" required>
@@ -442,6 +446,11 @@
                   Ik ga akkoord met de verwerking van mijn gegevens volgens de
                   <a href="privacy.html">privacyverklaring</a>.
                 </label>
+              </div>
+
+              <!-- hCaptcha: Web3Forms vult dit vak automatisch in. -->
+              <div class="field field-captcha">
+                <div class="h-captcha" data-captcha="true" data-theme="dark"></div>
               </div>
 
               <button class="btn btn-primary btn-submit" type="submit" id="submit-btn">Verstuur bericht</button>
@@ -486,6 +495,8 @@
     </div>
   </footer>
 
+  <!-- hCaptcha voor Web3Forms -->
+  <script src="https://web3forms.com/client/script.js" async defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>
